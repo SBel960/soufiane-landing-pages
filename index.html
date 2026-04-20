@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soufiane — Création de Landing Pages & Sites Web</title>
+    <meta name="description" content="Création de landing pages performantes et sites web modernes pour entrepreneurs, freelances et petites entreprises.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0a0a0b;
+            --bg-card: #141416;
+            --bg-card-hover: #1a1a1e;
+            --border: #2a2a2e;
+            --text: #f0f0f2;
+            --text-muted: #8a8a96;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --green: #22c55e;
+            --orange: #f59e0b;
+            --radius: 12px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(10, 10, 11, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            max-width: 1100px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 16px 24px;
+        }
+        .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.5px; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a {
+            color: var(--text-muted); text-decoration: none; font-size: 0.9rem;
+            font-weight: 500; transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .nav-cta {
+            background: var(--accent); color: white; border: none; padding: 10px 20px;
+            border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+            text-decoration: none; transition: all 0.2s;
+        }
+        .nav-cta:hover { background: var(--accent-light); transform: translateY(-1px); }
+        .menu-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 120px 24px 80px;
+            position: relative;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-content { max-width: 720px; position: relative; }
+        .badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--bg-card); border: 1px solid var(--border);
+            padding: 8px 16px; border-radius: 50px; font-size: 0.82rem;
+            color: var(--text-muted); margin-bottom: 28px;
+        }
+        .badge-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+        h1 {
+            font-size: clamp(2.4rem, 6vw, 3.8rem); font-weight: 800;
+            line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 20px;
+        }
+        h1 .gradient {
+            background: linear-gradient(135deg, var(--accent) 0%, #a78bfa 50%, #f472b6 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.15rem; color: var(--text-muted); max-width: 540px;
+            margin: 0 auto 36px; line-height: 1.7;
+        }
+        .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--accent); color: white; padding: 14px 32px;
+            border-radius: 10px; font-weight: 600; text-decoration: none;
+            font-size: 1rem; transition: all 0.2s; border: none; cursor: pointer;
+        }
+        .btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 8px 30px var(--accent-glow); }
+        .btn-outline {
+            background: transparent; color: var(--text); padding: 14px 32px;
+            border-radius: 10px; font-weight: 600; text-decoration: none;
+            font-size: 1rem; border: 1px solid var(--border); transition: all 0.2s; cursor: pointer;
+        }
+        .btn-outline:hover { border-color: var(--text-muted); background: var(--bg-card); }
+
+        /* ── SECTIONS ── */
+        section { padding: 100px 24px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-label {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+            color: var(--accent); text-transform: uppercase; letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800;
+            letter-spacing: -1px; margin-bottom: 16px;
+        }
+        .section-subtitle {
+            color: var(--text-muted); font-size: 1.05rem; max-width: 560px; margin-bottom: 48px;
+        }
+
+        /* ── SERVICES ── */
+        .services-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .service-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 32px;
+            transition: all 0.3s;
+        }
+        .service-card:hover { background: var(--bg-card-hover); border-color: var(--accent); transform: translateY(-4px); }
+        .service-icon {
+            width: 48px; height: 48px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 20px;
+        }
+        .service-icon svg { width: 24px; height: 24px; }
+        .service-icon.purple { background: rgba(99, 102, 241, 0.15); }
+        .service-icon.green { background: rgba(34, 197, 94, 0.15); }
+        .service-icon.orange { background: rgba(245, 158, 11, 0.15); }
+        .service-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+        .service-card p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.65; }
+
+        /* ── PORTFOLIO ── */
+        .portfolio-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+        }
+        .project-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius); overflow: hidden; transition: all 0.3s;
+            text-decoration: none; color: inherit; display: block;
+        }
+        .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+        .project-thumb {
+            width: 100%; aspect-ratio: 16/9;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+        }
+        .project-thumb .thumb-label {
+            position: relative; z-index: 1;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+            text-transform: uppercase; letter-spacing: 3px; color: rgba(255,255,255,0.5);
+        }
+        .project-thumb .overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(10,10,11,0.8) 100%);
+        }
+        .thumb-1 { background: url('https://images.unsplash.com/photo-1685633225377-50d1f1e01fee?w=700&h=400&fit=crop&q=80') center/cover; }
+        .thumb-2 { background: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=700&h=400&fit=crop&q=80') center/cover; }
+        .thumb-3 { background: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&h=400&fit=crop&q=80') center/cover; }
+        .project-info { padding: 24px; }
+        .project-tags { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+        .tag {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+            padding: 4px 10px; border-radius: 6px;
+            background: var(--accent-glow); color: var(--accent-light);
+        }
+        .demo-badge {
+            position: absolute; top: 12px; right: 12px; z-index: 2;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            padding: 4px 10px; border-radius: 6px;
+            background: rgba(99, 102, 241, 0.85); color: #fff;
+            backdrop-filter: blur(4px);
+        }
+        .project-info h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+        .project-info p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; }
+
+        /* ── PROCESS ── */
+        .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+        .step {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 28px; text-align: center;
+            position: relative;
+        }
+        .step-number {
+            font-family: 'JetBrains Mono', monospace; font-size: 2.5rem;
+            font-weight: 800; color: var(--accent); opacity: 0.3; margin-bottom: 8px;
+        }
+        .step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+        .step p { color: var(--text-muted); font-size: 0.88rem; }
+
+        /* ── PRICING ── */
+        .pricing-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px; max-width: 750px; margin: 0 auto;
+        }
+        .price-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 36px; position: relative;
+        }
+        .price-card.featured { border-color: var(--accent); }
+        .price-card.featured::before {
+            content: 'Populaire'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+            background: var(--accent); color: white; font-size: 0.75rem; font-weight: 600;
+            padding: 4px 14px; border-radius: 50px;
+        }
+        .price-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+        .price-card .desc { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 20px; }
+        .price { font-size: 2.4rem; font-weight: 800; margin-bottom: 4px; }
+        .price span { font-size: 0.9rem; color: var(--text-muted); font-weight: 400; }
+        .price-note { color: var(--text-muted); font-size: 0.82rem; margin-bottom: 24px; }
+        .features { list-style: none; margin-bottom: 28px; }
+        .features li {
+            padding: 8px 0; font-size: 0.9rem; color: var(--text-muted);
+            display: flex; align-items: center; gap: 10px;
+        }
+        .features li::before { content: ''; display: inline-block; width: 16px; height: 16px; flex-shrink: 0; background: var(--green); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z'/%3E%3C/svg%3E") center/contain no-repeat; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z'/%3E%3C/svg%3E") center/contain no-repeat; }
+        .price-btn {
+            display: block; width: 100%; text-align: center; padding: 14px;
+            border-radius: 10px; font-weight: 600; text-decoration: none;
+            font-size: 0.95rem; transition: all 0.2s;
+        }
+        .price-btn.primary { background: var(--accent); color: white; border: none; cursor: pointer; }
+        .price-btn.primary:hover { background: var(--accent-light); }
+        .price-btn.outline { background: transparent; color: var(--text); border: 1px solid var(--border); cursor: pointer; }
+        .price-btn.outline:hover { border-color: var(--text-muted); }
+
+        /* ── TESTIMONIALS ── */
+        .testimonials-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .testimonial {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 28px;
+        }
+        .stars { display: flex; gap: 4px; margin-bottom: 12px; }
+        .stars svg { width: 16px; height: 16px; fill: var(--orange); color: var(--orange); }
+        .testimonial blockquote { font-size: 0.92rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 16px; font-style: italic; }
+        .testimonial-author { font-weight: 600; font-size: 0.9rem; }
+        .testimonial-role { color: var(--text-muted); font-size: 0.8rem; }
+
+        /* ── CTA ── */
+        .cta-section {
+            text-align: center; padding: 80px 24px;
+            background: linear-gradient(180deg, var(--bg) 0%, rgba(99, 102, 241, 0.05) 100%);
+        }
+        .cta-section h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 16px; }
+        .cta-section p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+        /* ── CONTACT FORM ── */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+        .contact-info h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
+        .contact-info p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px; line-height: 1.7; }
+        .contact-detail {
+            display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+            color: var(--text-muted); font-size: 0.92rem;
+        }
+        .contact-detail svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--accent-light); }
+        .contact-form { display: flex; flex-direction: column; gap: 16px; }
+        .form-group label {
+            display: block; font-size: 0.85rem; font-weight: 500;
+            margin-bottom: 6px; color: var(--text-muted);
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 12px 16px; border-radius: 8px;
+            border: 1px solid var(--border); background: var(--bg-card);
+            color: var(--text); font-family: inherit; font-size: 0.92rem;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none; border-color: var(--accent);
+        }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        /* ── FOOTER ── */
+        footer {
+            border-top: 1px solid var(--border); padding: 32px 24px;
+            text-align: center; color: var(--text-muted); font-size: 0.82rem;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .nav-links.open {
+                display: flex; flex-direction: column;
+                position: absolute; top: 100%; left: 0; right: 0;
+                background: var(--bg); border-bottom: 1px solid var(--border);
+                padding: 20px 24px; gap: 16px;
+            }
+            .contact-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            section { padding: 60px 20px; }
+        }
+
+        /* ── ANIMATIONS ── */
+        .fade-up {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-inner">
+        <div class="logo">soufiane<span>.</span>dev</div>
+        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg></button>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#process">Processus</a></li>
+            <li><a href="#pricing">Tarifs</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta" style="display:none" id="navCta">Devis gratuit</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content fade-up">
+        <div class="badge"><span class="badge-dot"></span> Disponible pour de nouveaux projets</div>
+        <h1>Je crée la <span class="gradient">landing page</span> qui convertit vos visiteurs en clients</h1>
+        <p>Des pages de vente modernes, rapides et optimisées pour la conversion. Idéal pour les entrepreneurs, freelances et petites entreprises qui veulent une présence en ligne percutante.</p>
+        <div class="hero-btns">
+            <a href="#contact" class="btn-primary">Demander un devis gratuit</a>
+            <a href="#portfolio" class="btn-outline">Voir mes réalisations</a>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <div class="container">
+        <div class="section-label fade-up">Services</div>
+        <h2 class="section-title fade-up">Ce que je peux faire pour vous</h2>
+        <p class="section-subtitle fade-up">Des solutions web adaptées à votre budget et vos objectifs.</p>
+        <div class="services-grid">
+            <div class="service-card fade-up">
+                <div class="service-icon purple"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#818cf8"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/></svg></div>
+                <h3>Landing Pages</h3>
+                <p>Pages de vente optimisées pour convertir vos visiteurs en clients. Design moderne, chargement rapide, et responsive sur tous les appareils.</p>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon green"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#4ade80"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25"/></svg></div>
+                <h3>Sites Vitrine</h3>
+                <p>Présentez votre activité avec un site professionnel multi-pages. Parfait pour les coachs, artisans, restaurants et indépendants.</p>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon orange"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#fbbf24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182"/></svg></div>
+                <h3>Refonte & Optimisation</h3>
+                <p>Votre site actuel ne convertit pas ? Je le modernise avec un design actuel, une meilleure UX et des performances optimisées.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" style="background: rgba(20,20,22,0.5);">
+    <div class="container">
+        <div class="section-label fade-up">Portfolio</div>
+        <h2 class="section-title fade-up">Mes dernières réalisations</h2>
+        <p class="section-subtitle fade-up">Projets de démonstration — chaque site est conçu sur-mesure pour répondre aux objectifs du client.</p>
+        <div class="portfolio-grid">
+            <a class='project-card fade-up' href='/demo-fitmind' target='_blank'>
+                <div class="project-thumb thumb-1">
+                    <div class="overlay"></div>
+                    <span class="thumb-label">Coaching</span>
+                    <span class="demo-badge">Demo</span>
+                </div>
+                <div class="project-info">
+                    <div class="project-tags"><span class="tag">Landing Page</span><span class="tag">Coaching</span></div>
+                    <h3>FitMind Coaching</h3>
+                    <p>Landing page de conversion pour un coach sportif en ligne. Design épuré avec formulaire d'inscription et témoignages clients.</p>
+                </div>
+            </a>
+            <a class='project-card fade-up' href='/demo-zen-aroma' target='_blank'>
+                <div class="project-thumb thumb-2">
+                    <div class="overlay"></div>
+                    <span class="thumb-label">Bien-être</span>
+                    <span class="demo-badge">Demo</span>
+                </div>
+                <div class="project-info">
+                    <div class="project-tags"><span class="tag">Site Vitrine</span><span class="tag">Bien-être</span></div>
+                    <h3>Zen & Aroma</h3>
+                    <p>Site vitrine pour un salon de bien-être. Navigation fluide, galerie photos, prise de rendez-vous intégrée.</p>
+                </div>
+            </a>
+            <a class='project-card fade-up' href='/demo-bella-napoli' target='_blank'>
+                <div class="project-thumb thumb-3">
+                    <div class="overlay"></div>
+                    <span class="thumb-label">Restaurant</span>
+                    <span class="demo-badge">Demo</span>
+                </div>
+                <div class="project-info">
+                    <div class="project-tags"><span class="tag">Landing Page</span><span class="tag">Restaurant</span></div>
+                    <h3>Bella Napoli</h3>
+                    <p>Page de commande en ligne pour une pizzeria artisanale. Menu interactif, avis Google intégrés, bouton de commande WhatsApp.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+    <div class="container">
+        <div class="section-label fade-up">Comment ça marche</div>
+        <h2 class="section-title fade-up">Un processus simple en 4 étapes</h2>
+        <p class="section-subtitle fade-up">De l'idée à la mise en ligne, je m'occupe de tout.</p>
+        <div class="process-steps">
+            <div class="step fade-up">
+                <div class="step-number">01</div>
+                <h3>Discussion</h3>
+                <p>On échange sur vos besoins, votre cible et vos objectifs. C'est gratuit et sans engagement.</p>
+            </div>
+            <div class="step fade-up">
+                <div class="step-number">02</div>
+                <h3>Maquette</h3>
+                <p>Je vous propose une maquette visuelle. Vous validez le design avant que je commence le développement.</p>
+            </div>
+            <div class="step fade-up">
+                <div class="step-number">03</div>
+                <h3>Développement</h3>
+                <p>Je code votre site avec les technologies modernes. Rapide, responsive, optimisé SEO.</p>
+            </div>
+            <div class="step fade-up">
+                <div class="step-number">04</div>
+                <h3>Livraison</h3>
+                <p>Votre site est en ligne ! Je vous forme à le gérer et reste disponible pour le support.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background: rgba(20,20,22,0.5);">
+    <div class="container" style="text-align:center;">
+        <div class="section-label fade-up">Tarifs</div>
+        <h2 class="section-title fade-up" style="margin-left:auto;margin-right:auto;">Des prix transparents, sans surprise</h2>
+        <p class="section-subtitle fade-up" style="margin-left:auto;margin-right:auto;">Chaque projet est livré clé en main avec hébergement inclus la première année.</p>
+        <div class="pricing-grid fade-up">
+            <div class="price-card">
+                <h3>Landing Page</h3>
+                <p class="desc">Idéal pour tester une offre</p>
+                <div class="price">149€ <span>/ projet</span></div>
+                <p class="price-note">Livré en 3-5 jours</p>
+                <ul class="features">
+                    <li>1 page optimisée conversion</li>
+                    <li>Design responsive mobile</li>
+                    <li>Formulaire de contact</li>
+                    <li>Optimisation SEO de base</li>
+                    <li>1 révision incluse</li>
+                </ul>
+                <a href="#contact" class="price-btn outline">Choisir</a>
+            </div>
+            <div class="price-card featured">
+                <h3>Landing Page Pro</h3>
+                <p class="desc">Pour maximiser vos conversions</p>
+                <div class="price">299€ <span>/ projet</span></div>
+                <p class="price-note">Livré en 5-7 jours</p>
+                <ul class="features">
+                    <li>Landing page complète + animations</li>
+                    <li>Copywriting optimisé</li>
+                    <li>Intégration analytics</li>
+                    <li>3 sections personnalisées</li>
+                    <li>3 révisions incluses</li>
+                    <li>Support 30 jours</li>
+                </ul>
+                <a href="#contact" class="price-btn primary">Choisir</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+    <div class="container">
+        <div class="section-label fade-up">Retours clients</div>
+        <h2 class="section-title fade-up">Ils m'ont fait confiance</h2>
+        <p class="section-subtitle fade-up">Quelques retours de clients avec qui j'ai travaillé.</p>
+        <div class="testimonials-grid">
+            <div class="testimonial fade-up">
+                <blockquote>"Au début j'avais juste une idée vague de ce que je voulais. Soufiane a pris le temps de comprendre mon activité et m'a proposé un truc qui collait vraiment. Le site tourne bien, j'ai eu mes premiers rendez-vous via le formulaire dès la deuxième semaine."</blockquote>
+                <div class="testimonial-author">Karim B.</div>
+                <div class="testimonial-role">Coach sportif — Marseille</div>
+            </div>
+            <div class="testimonial fade-up">
+                <blockquote>"J'avais un site Wix qui faisait pas très pro. Soufiane m'a refait une page propre, rapide, et surtout qui explique bien ce que je fais. Petit bémol : j'aurais aimé plus de choix sur les couleurs au départ, mais au final le résultat me plaît."</blockquote>
+                <div class="testimonial-author">Marie L.</div>
+                <div class="testimonial-role">Naturopathe — Lyon</div>
+            </div>
+            <div class="testimonial fade-up">
+                <blockquote>"Ce qui m'a convaincu c'est le prix et la rapidité. En 4 jours c'était en ligne. C'est simple, ça va droit au but, les gens peuvent commander via WhatsApp. Depuis j'ai des commandes que j'avais pas avant, surtout le week-end."</blockquote>
+                <div class="testimonial-author">Antonio R.</div>
+                <div class="testimonial-role">Restaurateur — Toulouse</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+    <h2 class="fade-up">Prêt à lancer votre projet ?</h2>
+    <p class="fade-up">Obtenez un devis gratuit en moins de 24h. Aucun engagement.</p>
+    <a href="#contact" class="btn-primary fade-up" style="display:inline-block;">Demander mon devis gratuit</a>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" style="background: rgba(20,20,22,0.5);">
+    <div class="container">
+        <div class="section-label fade-up">Contact</div>
+        <h2 class="section-title fade-up">Parlons de votre projet</h2>
+        <p class="section-subtitle fade-up">Remplissez le formulaire et je vous réponds sous 24h.</p>
+        <div class="contact-grid">
+            <div class="contact-info fade-up">
+                <h3>Soufiane</h3>
+                <p>Créateur de landing pages et sites web performants. Je vous accompagne de A à Z pour donner vie à votre présence en ligne.</p>
+                <div class="contact-detail"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg> <span>bsoufiane960@gmail.com</span></div>
+                <div class="contact-detail"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg> <span>Disponible partout (travail à distance)</span></div>
+                <div class="contact-detail"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> <span>Réponse sous 24h</span></div>
+            </div>
+            <form class="contact-form fade-up" onsubmit="handleSubmit(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Votre nom</label>
+                        <input type="text" id="name" placeholder="Jean Dupont" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Votre email</label>
+                        <input type="email" id="email" placeholder="jean@exemple.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="service">Service souhaité</label>
+                    <select id="service">
+                        <option value="">Choisir un service...</option>
+                        <option value="landing">Landing Page — 149€</option>
+                        <option value="landing-pro">Landing Page Pro — 299€</option>
+                        <option value="vitrine">Site Vitrine — Sur devis</option>
+                        <option value="refonte">Refonte de site — Sur devis</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Décrivez votre projet</label>
+                    <textarea id="message" placeholder="Parlez-moi de votre activité, vos objectifs, et ce que vous attendez de votre site..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%;">Envoyer ma demande</button>
+                <p id="formSuccess" style="display:none; color: var(--green); text-align:center; font-size:0.9rem; margin-top: 8px;">
+                    Merci ! Votre message a bien été envoyé. Je vous réponds sous 24h.
+                </p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <p>© 2026 soufiane.dev — Tous droits réservés</p>
+    </div>
+</footer>
+
+<script>
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Show nav CTA on scroll
+    const navCta = document.getElementById('navCta');
+    window.addEventListener('scroll', () => {
+        navCta.style.display = window.scrollY > 500 ? 'inline-block' : 'none';
+    });
+
+    // Form handler
+    function handleSubmit(e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const service = document.getElementById('service').value;
+        const message = document.getElementById('message').value;
+
+        const subject = encodeURIComponent(`Nouveau projet — ${name}`);
+        const body = encodeURIComponent(`Nom: ${name}\nEmail: ${email}\nService: ${service}\n\nMessage:\n${message}`);
+        window.location.href = `mailto:bsoufiane960@gmail.com?subject=${subject}&body=${body}`;
+
+        document.getElementById('formSuccess').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
